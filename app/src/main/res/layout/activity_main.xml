@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:gravity="center" android:padding="24dp">
+    android:orientation="vertical" android:gravity="center" android:padding="24dp" android:background="#050B14">
 
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="EDITH" android:textSize="40sp" />
+        android:text="E.D.I.T.H" android:textSize="34sp" android:textColor="#00E5FF" android:letterSpacing="0.3" android:fontFamily="monospace" />
+
+    <com.edith.app.OrbView android:layout_width="260dp" android:layout_height="260dp" android:layout_marginTop="24dp" />
 
     <TextView android:id="@+id/tvHeardText" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center" android:padding="32dp" android:textSize="18sp" android:text="How can I help?" />
+        android:gravity="center" android:padding="24dp" android:textSize="16sp" android:textColor="#B8F6FF" android:fontFamily="monospace" android:text="How can I help?" />
 
-    <Button android:id="@+id/btnListen" android:layout_width="match_parent" android:layout_height="96dp"
+    <Button android:id="@+id/btnListen" android:backgroundTint="#0B3A4A" android:textColor="#00E5FF" android:layout_width="match_parent" android:layout_height="64dp"
         android:textSize="22sp" android:text="Listen" />
 
-    <Button android:id="@+id/btnStartWakeWord" android:layout_width="match_parent" android:layout_height="wrap_content"
+    <Button android:id="@+id/btnStartWakeWord" android:backgroundTint="#0B3A4A" android:textColor="#00E5FF" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="32dp" android:text="Always-on: start" />
 
-    <Button android:id="@+id/btnStopWakeWord" android:layout_width="match_parent" android:layout_height="wrap_content"
+    <Button android:id="@+id/btnStopWakeWord" android:backgroundTint="#0B3A4A" android:textColor="#00E5FF" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="Always-on: stop" />
 
     <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
