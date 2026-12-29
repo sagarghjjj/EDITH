@@ -43,7 +43,7 @@ class WakeWordService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (!isRunning) {
             isRunning = true
-            handler.postDelayed({ listenForWakeWord() }, 300)
+            handler.postDelayed({ listenForWakeWord() }, 100)
         }
         return START_STICKY
     }
@@ -68,12 +68,12 @@ class WakeWordService : Service() {
                         handler.postDelayed({ listenForWakeWord() }, 4000)
                     }
                 } else {
-                    handler.postDelayed({ listenForWakeWord() }, 300)
+                    handler.postDelayed({ listenForWakeWord() }, 100)
                 }
             },
             onError = { error ->
                 updateNotification("Error: $error")
-                handler.postDelayed({ listenForWakeWord() }, 600)
+                handler.postDelayed({ listenForWakeWord() }, 150)
             }
         )
     }
