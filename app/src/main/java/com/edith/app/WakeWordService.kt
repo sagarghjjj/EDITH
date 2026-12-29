@@ -34,7 +34,7 @@ class WakeWordService : Service() {
         speechOutput = SpeechOutput(this)
         flashlightController = FlashlightController(this)
         appLauncher = AppLauncher(this)
-        commandProcessor = CommandProcessor(flashlightController, speechOutput, appLauncher)
+        commandProcessor = CommandProcessor(flashlightController, speechOutput, appLauncher, this)
 
         createNotificationChannel()
         startForeground(NOTIFICATION_ID, buildNotification("Starting..."))

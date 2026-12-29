@@ -4,8 +4,7 @@ class CommandProcessor(
     private val flashlightController: FlashlightController,
     private val speechOutput: SpeechOutput,
     private val appLauncher: AppLauncher,
-    private val batteryInfoProvider: BatteryInfoProvider,
-    private val bluetoothController: BluetoothController
+    private val context: android.content.Context
 ) {
     fun process(text: String) {
         val lower = text.lowercase().trim()
@@ -17,12 +16,12 @@ class CommandProcessor(
             isLight && "off" in words -> setFlashlight(false)
             isLight && "on" in words -> setFlashlight(true)
             "battery" in lower -> {
-                val info = batteryInfoProvider.getBatteryInfo()
-                speechOutput.speak("Battery is at ${info.percentage} percent")
+                val level = (context.getSystemService("batterymanager") as android.os.BatteryManager).getIntProperty(4)
+                speechOutput.speak("Battery is at $level percent")
             }
             "bluetooth" in lower -> {
                 speechOutput.speak("Opening Bluetooth settings")
-                bluetoothController.openBluetoothSettings()
+                context.startActivity(android.content.Intent("android.settings.BLUETOOTH_SETTINGS").addFlags(268435456))
             }
             else -> speechOutput.speak("Sorry, I didn't understand that command")
         }

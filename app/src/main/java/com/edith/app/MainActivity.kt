@@ -38,7 +38,7 @@ class MainActivity : AppCompatActivity() {
         speechOutput = SpeechOutput(this)
         speechInput = SpeechInput(this)
         appLauncher = AppLauncher(this)
-        commandProcessor = CommandProcessor(flashlightController, speechOutput, appLauncher, batteryInfoProvider, bluetoothController)
+        commandProcessor = CommandProcessor(flashlightController, speechOutput, appLauncher, this)
 
         val statusText = findViewById<TextView>(R.id.tvPermissionStatus)
         val testButton = findViewById<Button>(R.id.btnTestPermission)
