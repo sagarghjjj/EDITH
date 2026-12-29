@@ -40,7 +40,7 @@ object Gemini {
                 con.doOutput = true
                 con.setRequestProperty("Content-Type", "application/json")
                 con.setRequestProperty("x-goog-api-key", key)
-                val prompt = "You control a phone. If the user wants one of these actions, reply with only that text: flashlight on, flashlight off, battery, bluetooth, open APPNAME. Otherwise answer in two short plain sentences. User said: $question"
+                val prompt = "You control a phone. If the user wants one of these actions, reply with only that text: flashlight on, flashlight off, battery, bluetooth, go back, go home, scroll down, scroll up, open APPNAME. Otherwise answer in two short plain sentences. User said: $question"
                 val body = """{"contents":[{"parts":[{"text":${JSONObject.quote(prompt)}}]}]}"""
                 con.outputStream.use { it.write(body.toByteArray()) }
                 if (con.responseCode != 200) "Gemini error ${con.responseCode}"
@@ -51,7 +51,7 @@ object Gemini {
             } catch (e: Exception) {
                 "I couldn't reach Gemini"
             }
-            Handler(Looper.getMainLooper()).post { val a = answer.trim().lowercase(); if (a == "flashlight on" || a == "flashlight off" || a == "battery" || a == "bluetooth" || a.startsWith("open ")) act(a) else out.speak(answer) }
+            Handler(Looper.getMainLooper()).post { val a = answer.trim().lowercase(); if (a == "flashlight on" || a == "flashlight off" || a == "battery" || a == "bluetooth" || a == "go back" || a == "go home" || a == "scroll down" || a == "scroll up" || a.startsWith("open ")) act(a) else out.speak(answer) }
         }
     }
 }

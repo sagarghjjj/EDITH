@@ -8,6 +8,7 @@ class CommandProcessor(
 ) {
     fun process(text: String) {
         val lower = text.lowercase().trim()
+        if (EdithAccess.run(lower, speechOutput)) return
         val words = lower.split(" ")
         val isLight = "flashlight" in lower || "flash light" in lower || "torch" in lower
 
