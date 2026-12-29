@@ -1,197 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:padding="24dp">
 
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="EDITH" android:textSize="40sp" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="EDITH is online."
-        android:textSize="24sp" />
+    <TextView android:id="@+id/tvHeardText" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:padding="32dp" android:textSize="18sp" android:text="How can I help?" />
 
-    <Button
-        android:id="@+id/btnTestPermission"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Test Camera Permission" />
+    <Button android:id="@+id/btnListen" android:layout_width="match_parent" android:layout_height="96dp"
+        android:textSize="22sp" android:text="Listen" />
 
-    <TextView
-        android:id="@+id/tvPermissionStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Permission not yet requested"
-        android:textSize="16sp" />
+    <Button android:id="@+id/btnStartWakeWord" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="32dp" android:text="Always-on: start" />
 
-    <Button
-        android:id="@+id/btnFlashlight"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Toggle Flashlight" />
+    <Button android:id="@+id/btnStopWakeWord" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Always-on: stop" />
 
-    <Button
-        android:id="@+id/btnBluetoothEnable"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Enable Bluetooth" />
-
-    <Button
-        android:id="@+id/btnBluetoothSettings"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Open Bluetooth Settings (to disable)" />
-
-    <TextView
-        android:id="@+id/tvBluetoothStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Bluetooth status unknown"
-        android:textSize="16sp" />
-
-    <Button
-        android:id="@+id/btnBatteryInfo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Check Battery Info" />
-
-    <TextView
-        android:id="@+id/tvBatteryStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Battery info not yet checked"
-        android:textSize="16sp" />
-
-    <EditText
-        android:id="@+id/etPhoneNumber"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:hint="Enter phone number"
-        android:inputType="phone" />
-
-    <Button
-        android:id="@+id/btnCall"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Call This Number" />
-
-    <TextView
-        android:id="@+id/tvCallStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="No call placed yet"
-        android:textSize="16sp" />
-
-    <EditText
-        android:id="@+id/etSmsNumber"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:hint="Enter phone number for SMS"
-        android:inputType="phone" />
-
-    <EditText
-        android:id="@+id/etSmsMessage"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:hint="Enter message"
-        android:inputType="textMultiLine" />
-
-    <Button
-        android:id="@+id/btnSendSms"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Send SMS" />
-
-    <TextView
-        android:id="@+id/tvSmsStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="No SMS sent yet"
-        android:textSize="16sp" />
-
-    <Button
-        android:id="@+id/btnStartCamera"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Start Camera" />
-
-    <androidx.camera.view.PreviewView
-        android:id="@+id/previewView"
-        android:layout_width="match_parent"
-        android:layout_height="300dp"
-        android:layout_marginTop="16dp" />
-
-    <Button
-        android:id="@+id/btnTakePhoto"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Take Photo" />
-
-    <TextView
-        android:id="@+id/tvCameraStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Camera not started"
-        android:textSize="16sp" />
-
-    <Button
-        android:id="@+id/btnTestVoice"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Test Voice (Say Hello)" />
-
-    <Button
-        android:id="@+id/btnListen"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Listen (Say a Command)" />
-
-    <TextView
-        android:id="@+id/tvHeardText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Nothing heard yet"
-        android:textSize="16sp" />
-
-    <Button
-        android:id="@+id/btnStartWakeWord"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Start Always-On Listening" />
-
-    <Button
-        android:id="@+id/btnStopWakeWord"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Stop Always-On Listening" />
-
+    <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
+        <TextView android:id="@+id/tvPermissionStatus" android:layout_width="0dp" android:layout_height="0dp" />
+        <Button android:id="@+id/btnTestPermission" android:layout_width="0dp" android:layout_height="0dp" />
+        <Button android:id="@+id/btnFlashlight" android:layout_width="0dp" android:layout_height="0dp" />
+        <Button android:id="@+id/btnBluetoothEnable" android:layout_width="0dp" android:layout_height="0dp" />
+        <Button android:id="@+id/btnBluetoothSettings" android:layout_width="0dp" android:layout_height="0dp" />
+        <TextView android:id="@+id/tvBluetoothStatus" android:layout_width="0dp" android:layout_height="0dp" />
+        <Button android:id="@+id/btnBatteryInfo" android:layout_width="0dp" android:layout_height="0dp" />
+        <TextView android:id="@+id/tvBatteryStatus" android:layout_width="0dp" android:layout_height="0dp" />
+        <EditText android:id="@+id/etPhoneNumber" android:layout_width="0dp" android:layout_height="0dp" />
+        <Button android:id="@+id/btnCall" android:layout_width="0dp" android:layout_height="0dp" />
+        <TextView android:id="@+id/tvCallStatus" android:layout_width="0dp" android:layout_height="0dp" />
+        <EditText android:id="@+id/etSmsNumber" android:layout_width="0dp" android:layout_height="0dp" />
+        <EditText android:id="@+id/etSmsMessage" android:layout_width="0dp" android:layout_height="0dp" />
+        <Button android:id="@+id/btnSendSms" android:layout_width="0dp" android:layout_height="0dp" />
+        <TextView android:id="@+id/tvSmsStatus" android:layout_width="0dp" android:layout_height="0dp" />
+        <Button android:id="@+id/btnStartCamera" android:layout_width="0dp" android:layout_height="0dp" />
+        <androidx.camera.view.PreviewView android:id="@+id/previewView" android:layout_width="0dp" android:layout_height="0dp" />
+        <Button android:id="@+id/btnTakePhoto" android:layout_width="0dp" android:layout_height="0dp" />
+        <TextView android:id="@+id/tvCameraStatus" android:layout_width="0dp" android:layout_height="0dp" />
+        <Button android:id="@+id/btnTestVoice" android:layout_width="0dp" android:layout_height="0dp" />
+    </LinearLayout>
 </LinearLayout>
-</ScrollView>
