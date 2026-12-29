@@ -61,6 +61,7 @@ class MainActivity : AppCompatActivity() {
         val cameraStatus = findViewById<TextView>(R.id.tvCameraStatus)
         val testVoiceButton = findViewById<Button>(R.id.btnTestVoice)
         val listenButton = findViewById<Button>(R.id.btnListen)
+        listenButton.setOnLongClickListener { Gemini.setKey(this); true }
         val heardText = findViewById<TextView>(R.id.tvHeardText)
         val startWakeWordButton = findViewById<Button>(R.id.btnStartWakeWord)
         val stopWakeWordButton = findViewById<Button>(R.id.btnStopWakeWord)

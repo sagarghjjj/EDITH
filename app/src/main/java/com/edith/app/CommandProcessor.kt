@@ -23,7 +23,7 @@ class CommandProcessor(
                 speechOutput.speak("Opening Bluetooth settings")
                 context.startActivity(android.content.Intent("android.settings.BLUETOOTH_SETTINGS").addFlags(268435456))
             }
-            else -> speechOutput.speak("Sorry, I didn't understand that command")
+            else -> Gemini.ask(context, text, speechOutput)
         }
     }
 
