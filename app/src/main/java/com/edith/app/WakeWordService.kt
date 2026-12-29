@@ -51,15 +51,22 @@ class WakeWordService : Service() {
     private fun listenForWakeWord() {
         if (!isRunning) return
         attemptCount++
-        updateNotification("Listening... (attempt $attemptCount)")
+        updateNotification("Say Hey Edith")
 
         speechInput.startListening(
             onResult = { text ->
                 val lower = text.lowercase()
                 updateNotification("Heard: \"$text\"")
-                if ((lower.contains("edith") || lower.contains("edit") || lower.contains("eddie") || lower.contains("eaton"))) {
-                    speechOutput.speak("Yes?")
-                    handler.postDelayed({ listenForCommand() }, 600)
+                val wake = Regex("(^| )(edith|edit|eddie|eaton)( |$)").find(lower)
+                if (wake != null) {
+                    val rest = lower.substring(wake.range.last + 1).trim()
+                    if (rest.isEmpty()) {
+                        speechOutput.speak("Yes?")
+                        handler.postDelayed({ listenForCommand() }, 900)
+                    } else {
+                        commandProcessor.process(rest)
+                        handler.postDelayed({ listenForWakeWord() }, 4000)
+                    }
                 } else {
                     handler.postDelayed({ listenForWakeWord() }, 300)
                 }
