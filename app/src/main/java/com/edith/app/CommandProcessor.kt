@@ -13,7 +13,7 @@ class CommandProcessor(
 
         when {
             lower.startsWith("open ") && "bluetooth" !in lower -> openApp(lower.removePrefix("open ").trim())
-            isLight && "off" in words -> setFlashlight(false)
+            isLight && ("off" in words || "of" in words) -> setFlashlight(false)
             isLight && "on" in words -> setFlashlight(true)
             "battery" in lower -> {
                 val level = (context.getSystemService("batterymanager") as android.os.BatteryManager).getIntProperty(4)
@@ -33,7 +33,9 @@ class CommandProcessor(
     }
 
     private fun setFlashlight(on: Boolean) {
-        if (flashlightController.isOn != on) flashlightController.toggle()
+        val cm = context.getSystemService("camera") as android.hardware.camera2.CameraManager
+        val id = cm.cameraIdList.first { cm.getCameraCharacteristics(it).get(android.hardware.camera2.CameraCharacteristics.FLASH_INFO_AVAILABLE) == true }
+        cm.setTorchMode(id, on)
         speechOutput.speak(if (on) "Flashlight on" else "Flashlight off")
     }
 }
